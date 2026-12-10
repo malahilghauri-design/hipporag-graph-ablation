@@ -1,0 +1,80 @@
+# Analysis config for hipporag-graph-ablation.
+#
+# This file records everything needed to reproduce the ANALYSIS in this
+# repo: recomputing Recall@k, the paired bootstrap CI, the per-hop split,
+# the paired t-test cross-check, and the error analysis, from the stored
+# per-query result files. Run it with:
+#     python run_analysis.py
+#
+# What this config does NOT do: it does not reproduce the retrieval run
+# itself. The retrieval run happened earlier on Kaggle and its
+# configuration was not saved. The items listed under `not_recorded`
+# below were stated in the original write-up but cannot be verified
+# from this repo. Do not restate them as fact. A real re-run must save
+# its own config and record the exact commands used.
+
+dataset: MuSiQue dev
+n_queries: 1000
+encoder: Contriever (facebook/contriever)
+baseline_file: results/baseline_ppr.json
+variant_file: results/variant_no_graph.json
+k_list: [1, 2, 5, 10]
+bootstrap_resamples: 10000
+bootstrap_seed: 0
+hop_definition: number of sub-questions in question_decomposition (also the id prefix, for example 2hop, 3hop1, 4hop3)
+
+# Expected values, recomputed from the stored files on 9 Dec 2026 by
+# running compute_recall.py, bootstrap_ci.py, and run_analysis.py.
+# run_analysis.py fails if a recomputed value differs from these.
+expected:
+  baseline:
+    R1: 0.2401
+    R2: 0.3276
+    R5: 0.4037
+    R10: 0.4467
+  variant:
+    R1: 0.2417
+    R2: 0.2995
+    R5: 0.3344
+    R10: 0.3528
+  r10_mean_diff: 0.0938
+  r10_ci_low: 0.0819
+  r10_ci_high: 0.1060
+  r10_improved: 224
+  r10_worsened: 7
+  per_hop_r10:
+    hop2_n: 518
+    hop2_baseline: 0.5328
+    hop2_variant: 0.4054
+    hop3_n: 316
+    hop3_baseline: 0.3819
+    hop3_variant: 0.3207
+    hop4_n: 166
+    hop4_baseline: 0.3012
+    hop4_variant: 0.2500
+
+# Retrieval-run details that were NOT recorded with the run. They are
+# listed here so nobody has to guess whether they are verified.
+not_recorded:
+  - graph construction LLM name and version (original write-up states GPT-3.5-turbo-1106)
+  - PPR damping factor alpha (original write-up states 0.15; the original HippoRAG paper tuned it to 0.5)
+  - PPR iteration count (original write-up states 100)
+  - sampling method and seed for the 1,000 queries out of the 2,417 question dev set
+  - whether the variant reuses the baseline seed passages or runs its own dense retrieval
+  - graph statistics (node count, edge count, extraction prompt)
+  - package versions and exact commands of the original run
+
+# Limits of the stored files, found while analysing them.
+notes:
+  - Each stored record holds 10 retrieved passages, so recall at k above 10
+    repeats R@10 exactly. R@15, R@20 and higher are not reported.
+  - Recall here is the mean over queries of the fraction of gold supporting
+    passages found in the top k, not the fraction of queries with any gold
+    passage found. That is why the values differ from the original HippoRAG
+    paper Table 2, which reports the same quantity on a different sample
+    and setup. See paper.md section 4.6.
+  - The paired bootstrap in bootstrap_ci.py uses one random stream across
+    k = 2, 5, 10 in that order. Re-seeding per k shifts the R@5 and R@10
+    intervals by about 0.0002. run_analysis.py keeps the same order.
+  - The paired t-test is a cross-check only. The bootstrap CI is the
+    primary uncertainty measure.

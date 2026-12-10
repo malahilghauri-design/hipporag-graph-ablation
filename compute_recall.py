@@ -28,7 +28,7 @@ def compute_recall(filepath, label):
     return {k: totals[k] / n for k in K_LIST}
 
 
-def plot_comparison(baseline, variant):
+def plot_comparison(baseline, variant, ci_note=""):
     x = [f"R@{k}" for k in K_LIST]
     baseline_vals = [baseline[k] for k in K_LIST]
     variant_vals = [variant[k] for k in K_LIST]
@@ -45,7 +45,12 @@ def plot_comparison(baseline, variant):
     plt.ylabel("Recall")
     plt.title("HippoRAG Ablation: Graph vs. No-Graph\n(MuSiQue dev, n=1000)")
     plt.legend()
-    plt.tight_layout()
+    if ci_note:
+        # The bars show means only. This note states the paired
+        # bootstrap CI for the R@10 gain, so the chart does not hide
+        # the uncertainty. It is read from results/bootstrap_ci.txt.
+        plt.figtext(0.5, 0.01, ci_note, ha="center", fontsize=8)
+    plt.tight_layout(rect=[0, 0.04, 1, 1] if ci_note else None)
     plt.savefig("results/comparison_chart.png", dpi=150)
     print("\nSaved results/comparison_chart.png")
 
@@ -53,4 +58,14 @@ def plot_comparison(baseline, variant):
 if __name__ == "__main__":
     baseline = compute_recall("results/baseline_ppr.json", "BASELINE (Contriever + PPR)")
     variant = compute_recall("results/variant_no_graph.json", "VARIANT (Contriever + No-Graph)")
-    plot_comparison(baseline, variant)
+    ci_note = ""
+    try:
+        with open("results/bootstrap_ci.txt") as f:
+            for line in f:
+                if line.startswith("R@10:"):
+                    start = line.find("[")
+                    ci_note = "R@10 PPR gain, paired bootstrap 95% CI " + line[start:].strip()
+                    break
+    except FileNotFoundError:
+        pass
+    plot_comparison(baseline, variant, ci_note)
