@@ -9,5 +9,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - run: python compute_recall.py
       - run: python bootstrap_ci.py
+      - run: python run_analysis.py
+      - run: python -m pytest tests/ -q
