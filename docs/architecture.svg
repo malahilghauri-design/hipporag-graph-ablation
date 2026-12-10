@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="580" viewBox="0 0 760 580" font-family="sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="580" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2328">HippoRAG graph ablation: what this repo holds</text>
+  <text x="380" y="52" text-anchor="middle" font-size="13" fill="#57606a">MuSiQue dev, 1,000 queries, Contriever encoder, Recall at k = 2, 5, 10</text>
+
+  <rect x="40" y="68" width="680" height="118" rx="6" fill="#f6f8fa" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="60" y="94" font-size="14" font-weight="bold" fill="#1f2328">Not in this repo: the retrieval run (earlier Kaggle run)</text>
+  <text x="60" y="118" font-size="13" fill="#24292f">HippoRAG pipeline: Contriever dense retrieval plus PPR graph re-ranking.</text>
+  <text x="60" y="140" font-size="13" fill="#24292f">Two runs: baseline (Contriever + PPR) and variant (Contriever only).</text>
+  <text x="60" y="162" font-size="13" fill="#24292f">Run configuration was not saved. No graph, index, or run script is stored here.</text>
+
+  <line x1="380" y1="186" x2="380" y2="206" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="202" font-size="12" fill="#57606a">stored results</text>
+
+  <rect x="40" y="210" width="320" height="76" rx="6" fill="#ddf4ff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="60" y="238" font-size="14" font-weight="bold" fill="#1f2328">results/baseline_ppr.json</text>
+  <text x="60" y="260" font-size="13" fill="#24292f">Per-query recall, Contriever + PPR</text>
+  <text x="60" y="278" font-size="13" fill="#24292f">1,000 MuSiQue dev queries</text>
+
+  <rect x="400" y="210" width="320" height="76" rx="6" fill="#f6f8fa" stroke="#888888" stroke-width="1.5"/>
+  <text x="420" y="238" font-size="14" font-weight="bold" fill="#1f2328">results/variant_no_graph.json</text>
+  <text x="420" y="260" font-size="13" fill="#24292f">Per-query recall, Contriever only</text>
+  <text x="420" y="278" font-size="13" fill="#24292f">Same 1,000 queries, ids aligned</text>
+
+  <line x1="200" y1="286" x2="200" y2="306" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="286" x2="560" y2="306" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="310" width="320" height="96" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="60" y="338" font-size="14" font-weight="bold" fill="#1f2328">compute_recall.py</text>
+  <text x="60" y="360" font-size="13" fill="#24292f">Averages stored recall for k = 2, 5, 10</text>
+  <text x="60" y="380" font-size="13" fill="#24292f">Writes results/comparison_chart.png</text>
+
+  <rect x="400" y="310" width="320" height="96" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+  <text x="420" y="338" font-size="14" font-weight="bold" fill="#1f2328">bootstrap_ci.py</text>
+  <text x="420" y="360" font-size="13" fill="#24292f">Paired bootstrap, 10,000 resamples, seed 0</text>
+  <text x="420" y="380" font-size="13" fill="#24292f">Writes results/bootstrap_ci.txt</text>
+
+  <line x1="380" y1="406" x2="380" y2="426" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="430" width="680" height="76" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="60" y="458" font-size="14" font-weight="bold" fill="#1f2328">.github/workflows/check.yml (CI)</text>
+  <text x="60" y="480" font-size="13" fill="#24292f">Runs both scripts plus the test suite on every push.</text>
+  <text x="60" y="500" font-size="13" fill="#24292f">The scripts check the arithmetic of the stored results. They do not re-run retrieval.</text>
+
+  <text x="380" y="540" text-anchor="middle" font-size="12" fill="#57606a">Docs: README.md (results, provenance) and paper.md (write-up) describe the same flow in words.</text>
+  <text x="380" y="560" text-anchor="middle" font-size="12" fill="#57606a">Headline result: Recall at 10 is 0.4467 with PPR and 0.3528 without it.</text>
+</svg>
