@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "HippoRAG Ablation: Graph vs. No-Graph Retrieval on MuSiQue"
+abstract: "Paired ablation of Personalized PageRank graph reasoning against dense-only retrieval on 1,000 MuSiQue dev queries with Contriever."
+authors:
+  - family-names: "Ghauri"
+    given-names: "Malahil"
+    affiliation: "The Islamia University of Bahawalpur"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+type: software
+repository-code: "https://github.com/malahilghauri-design/hipporag-graph-ablation"
